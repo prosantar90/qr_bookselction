@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Scanner</title>
+  <link rel="stylesheet" href="style.css" type="text/css" />
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body onload="testing()">
+    <div class="container">
+      <span id="networkStatus">Checking network...</span>
+        <div class="logo_area">
+            <img src="assets/img/conceptionsindia-logo.png">
+        </div>
+        <div class="qr_code_scanner">
+                <h2>QR Code Scanner</h2>
+              <button id="startScan">Start Scan</button>
+              <div id="reader"></div>
+        </div>
+
+          <div id="result">Click "Start Scan" to begin.</div>
+    </div>
+    
+
+  <script>
+    // let html5QrCode;
+    //   document.getElementById("startScan").addEventListener("click", function() {
+    //   document.getElementById("reader").style.display = "block";
+    //   document.getElementById("result").innerText = "Scanning...";
+    //   html5QrCode = new Html5Qrcode("reader");
+    
+    //   html5QrCode.start(
+    //     { facingMode: "environment" },
+    //     { fps: 10, qrbox: 250 },
+    //     (decodedText) => {
+    //       document.getElementById("result").innerText = "Scanned ID: " + decodedText +"  Loading data...";
+    //       html5QrCode.stop();
+    //       document.getElementById("reader").style.display = "none";
+          
+    //     // ✅ Fetch data from Google Sheets API
+    //         // fetch("https://script.google.com/macros/s/AKfycbwKil3EwF_Cnl1IAS9r2TYQMMZyjzhDjrmU-pt8-SW0KAscfE0X25Q23_UdHVxEcJQkUg/exec?id=" + decodedText) // Alisha
+    //           fetch("https://script.google.com/macros/s/AKfycbz-IDm8FYYbovN6jg2Yc56a_kZ2PT4hg23IFe90w09RVzvaX29-oiMB023QA3cTqNyp/exec?id=" + decodedText) // My account
+    //           .then(res => res.json())
+    //           .then(data => {
+    //             if (Object.keys(data).length === 0) {
+    //               document.getElementById("result").innerText = "No record found for ID: " + decodedText;
+    //             } else {
+    //               let details = `<div class='record-card'><h3>Record Found</h3>`;
+            
+    //               // ✅ Columns to skip
+    //               const excludeKeys = ["SheetName","Code", "data type", "PRICES"];
+            
+    //               for (let key in data) {
+    //                 if (!excludeKeys.includes(key)) {
+    //                   let value = data[key];
+            
+    //                   // ✅ If value looks like a Google Drive view link, convert to direct image
+    //                   if (typeof value === "string" && value.includes("drive.google.com/file/d/")) {
+    //                     const match = value.match(/\/d\/(.*?)\//);
+    //                     if (match && match[1]) {
+    //                       const fileId = match[1];
+    //                       value = `https://drive.google.com/uc?export=view&id=${fileId}`;
+    //                     }
+    //                   }
+            
+    //                   // ✅ Check if it’s an image link
+    //                   if (typeof value === "string" && (value.match(/\.(jpeg|jpg|gif|png)$/i) || value.includes("drive.google.com/uc"))) {
+    //                     details += `
+    //                       <div class="record-item">
+    //                         <p><span class="record-key">${key}:</span></p>
+    //                         <img src="${value}" alt="${key}" class="record-image" />
+    //                       </div>`;
+    //                   } else {
+    //                     details += `
+    //                       <div class="record-item">
+    //                         <p><span class="record-key">${key}:</span> ${value}</p>
+    //                       </div>`;
+    //                   }
+    //                 }
+    //               }
+                  
+    //                 details += `
+    //                  <div class="record-item">
+    //                       <p><span class="record-key">1 star: </span>In Budget</p>
+    //                  </div>
+                     
+    //                     <div class="record-item">
+    //                       <p><span class="record-key">2 star: </span>Extra</p>
+    //                  </div>
+    //                 `;
+                    
+            
+    //               details += `</div>`;
+    //               document.getElementById("result").innerHTML = details;
+    //             }
+    //           })
+    //       .catch(err => {
+    //         document.getElementById("result").innerText = "Error: " + err;
+    //       });
+
+    //     },
+    //     (errorMessage) => {
+    //       // Ignore scan errors (common when nothing is detected)
+    //     }
+    //   ).catch(err => {
+    //     document.getElementById("result").innerText = "Camera start failed: " + err;
+    //   });
+    // });
+    
+    
+    function testing(){
+        const decodedText = "RoyalCrown_LamPrt_SF";
+
+  document.getElementById("result").innerText = "Loading data...";
+
+  fetch("action.php?id=" + encodeURIComponent(decodedText))
+    .then(res => res.json())
+    .then(data => {
+      if (!data || Object.keys(data).length === 0 || !data.book) {
+        document.getElementById("result").innerText = "No record found for ID: " + decodedText;
+        return;
+      }
+      let details = `
+        <div class='record-card'>
+          <h3>Record Found</h3>
+          <p><strong>QR Name:</strong> 📘 ${data.book.qr_name}</p>
+          <p><strong>Book Name:</strong> ${data.book.book_name}</p>
+          <p><strong>Brand:</strong> ${data.book.brand}</p>
+          <p><strong>Vendor:</strong> ${data.book.vendor_name ?? '-'}</p>
+      `;
+
+      // Group finishes by range/star
+      if (data.finishes && data.finishes.length > 0) {
+        let grouped = {};
+        data.finishes.forEach(finish => {
+          if (!grouped[finish.range_label]) grouped[finish.range_label] = [];
+          grouped[finish.range_label].push(finish.finish_name);
+        });
+
+        details += `<h4>✨ Available Finishes</h4>`;
+        for (let range in grouped) {
+            let starCount = parseInt(range);
+            let stars = '';
+
+            if (!isNaN(starCount) && starCount > 0) {
+              stars = '⭐'.repeat(starCount); // Repeat the star icon
+            }
+
+            details += `
+                <span style="color:gold; font-size:18px;">${stars}</span>
+              <div class="record-item" style="margin:6px 0;">
+                <p> 
+                  ${grouped[range].join(", ")}
+                </p>
+              </div>
+            `;
+          }
+      } else {
+        details += `<p>No finishes found.</p>`;
+      }
+
+      
+      if (data.book.book_photo) {
+        details += `<img src="  ${data.book.book_photo}" alt="Book Photo" class="record-image" />`;
+      }
+
+
+
+      details += `
+           <div class="record-item">
+                <p><span class="record-key">${'⭐'.repeat(1)} </span>In Budget</p>
+           </div>
+           
+             <div class="record-item">
+               <p><span class="record-key">${'⭐'.repeat(2)} </span>Extra</p>
+          </div>
+          <div class="record-item">
+               <p><span class="record-key">${'⭐'.repeat(3)} </span>Premium</p>
+          </div>
+          <div class="record-item">
+               <p><span class="record-key">${'⭐'.repeat(4)} </span>Luxury</p>
+          </div>
+          <div class="record-item">
+               <p><span class="record-key">${'⭐'.repeat(5)} </span>Ultra Luxury</p>
+          </div>
+          `;
+
+
+      details += `</div>`;
+      document.getElementById("result").innerHTML = details;
+    })
+    .catch(err => {
+      document.getElementById("result").innerText = "Error: " + err;
+    });
+    }
+
+
+    function checkInternet() {
+  if (navigator.onLine) {
+    console.log("🟢 Internet connected");
+    document.getElementById("networkStatus").innerText = "🟢 Online";
+  } else {
+    console.log("🔴 No internet connection");
+    document.getElementById("networkStatus").innerText = "🔴 No Internet";
+  }
+}
+
+// Detect automatically on page load and changes
+window.addEventListener('load', checkInternet);
+window.addEventListener('online', checkInternet);
+window.addEventListener('offline', checkInternet);
+
+  </script>
+</body>
+</html>

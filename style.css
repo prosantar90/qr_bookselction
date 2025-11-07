@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(180deg, #FEFEFE 0%, #CACACA 100%);
+    color: #464646;
+    margin: 0;
+    padding: 60px 0 40px;
+    display: flex;
+    flex-direction: column;
+    /*align-items: center;*/
+    text-align: center;
+    height: 100vh;
+}
+
+/* --- LOGO --- */
+.logo_area {
+  width: 220px;
+  margin: 25px auto 10px;
+}
+
+.logo_area img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* --- TITLE --- */
+h2 {
+  font-size: 2.3rem;
+  color: #464646;
+  font-weight: 700;
+  margin: 10px 0 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.qr_code_scanner {
+    width: 100%;
+    text-align: center;
+}
+/* --- QR Reader Box --- */
+#reader { 
+  width: 340px; 
+  max-width: 95vw;
+  margin: 25px auto;
+  border-radius: 16px;
+  background: #FEFEFE;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: none;
+}
+
+/* --- BUTTONS --- */
+button {
+  background: #FE8500;
+  color: #FEFEFE;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 14px;
+  font-size: 2rem;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(254,133,0,0.3);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff9933;
+  box-shadow: 0 6px 15px rgba(254,133,0,0.4);
+  transform: translateY(-2px);
+}
+
+/* --- RESULT BOX --- */
+#result {
+  margin-top: 25px;
+  font-size: 2.1rem;
+  color: #000;
+  background: rgba(254,133,0,0.1);
+  border: 2px dashed #FE8500;
+  border-radius: 12px;
+  padding: 16px;
+  word-wrap: break-word;
+  margin: 36px;
+}
+
+/* --- CARD STYLING --- */
+.record-card {
+  background: #FEFEFE;
+  color: #464646;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease-in-out;
+  width: 100%;
+  margin: 15px auto;
+  border: 1px solid #CACACA;
+}
+
+.record-card h3 {
+    color: #FE8500;
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+.record-item {
+  padding: 6px 0;
+  border-bottom: 2px solid #EAEAEA;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-key {
+  font-weight: 600;
+  color: #464646;
+}
+
+.record-card p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 2.05rem;
+    margin: 8px 0;
+}
+
+/* --- IMAGE --- */
+.record-image {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* --- ANIMATION --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+  body {
+    padding: 40px 10px; /* ⬅️ Better mobile spacing */
+  }
+  h2 { font-size: 1.5rem; }
+  button { font-size: 1rem; padding: 10px 22px; }
+  #result, .record-card {
+    width: 100%; /* ⬅️ Full mobile width */
+  }
+}
