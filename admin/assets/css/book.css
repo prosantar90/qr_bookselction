@@ -1,0 +1,140 @@
+ :root {
+    --black: #000000;
+    --dark-gray: #464646;
+    --light-gray: #CACACA;
+    --white: #FEFEFE;
+    --orange: #FE8500;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--white);
+    color: var(--black);
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: var(--black);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+  }
+
+  header img {
+    height: 45px;
+  }
+
+  header h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  a.back {
+    background-color: var(--orange);
+    color: var(--white);
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  a.back:hover {
+    opacity: 0.85;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: var(--white);
+    border: 1px solid var(--light-gray);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    padding: 40px 50px;
+  }
+
+  h2 {
+    text-align: center;
+    color: var(--dark-gray);
+    margin-bottom: 30px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 600;
+    color: var(--dark-gray);
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+
+  input[type="text"],
+  input[type="file"] {
+    padding: 10px;
+    border: 1px solid var(--light-gray);
+    border-radius: 5px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  input[type="file"] {
+    background-color: #f8f8f8;
+  }
+
+  button {
+    background-color: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background-color: var(--dark-gray);
+  }
+
+  .image-preview {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .image-preview img {
+    max-width: 200px;
+    max-height: 150px;
+    border-radius: 8px;
+    border: 1px solid var(--light-gray);
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    color: var(--dark-gray);
+    font-size: 13px;
+    border-top: 1px solid var(--light-gray);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      width: 90%;
+      padding: 25px;
+    }
+  }
